@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FIFA Tickets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="tickets-page">
+
+  <!-- NAVBAR -->
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="tickets.html">Tickets</a></li>
+    <li><a href="info.html">Info</a></li>
+  </ul>
+
+  <h1>Tickets</h1>
+
+  <!-- CART -->
+  <div class="cart">
+    🛒 Cart: <span id="cartValue">0</span> tickets
+  </div>
+
+  <!-- TICKETS -->
+  <div class="ticket-list" id="ticketList"></div>
+
+  <!-- BOOKING MODAL -->
+  <div id="bookingModal">
+    <div class="modal-box">
+      <h2>Book Ticket</h2>
+
+      <p id="selectedMatch"></p>
+
+      <label>Date</label>
+      <input type="date" id="date">
+
+      <label>Time</label>
+      <input type="time" id="time">
+
+      <label>Seat Type</label>
+      <select id="seat">
+        <option>Standard</option>
+        <option>Premium</option>
+        <option>VIP</option>
+      </select>
+
+      <label>Quantity</label>
+      <input type="number" id="qty" value="1" min="1">
+
+      <button class="button" onclick="confirmBooking()">Confirm</button>
+      <button class="button cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const tickets = [
+      { match:'Mexico vs Poland', venue:'Mexico City' },
+      { match:'USA vs Egypt', venue:'Seattle' },
+      { match:'Canada vs Netherlands', venue:'Toronto' }
+    ];
+
+    let cartCount = 0;
+    let currentMatch = "";
+
+    function openBooking(match){
+      currentMatch = match;
+      document.getElementById("selectedMatch").textContent = match;
+      document.getElementById("bookingModal").style.display = "block";
+    }
+
+    function closeModal(){
+      document.getElementById("bookingModal").style.display = "none";
+    }
+
+    function confirmBooking(){
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const seat = document.getElementById("seat").value;
+      const qty = parseInt(document.getElementById("qty").value);
+
+      if(!date || !time){
+        alert("Please select date and time");
+        return;
+      }
+
+      cartCount += qty;
+      document.getElementById("cartValue").textContent = cartCount;
+
+      alert(
+        "Booking Confirmed!\n\n" +
+        "Match: " + currentMatch + "\n" +
+        "Date: " + date + "\n" +
+        "Time: " + time + "\n" +
+        "Seat: " + seat + "\n" +
+        "Tickets: " + qty
+      );
+
+      closeModal();
+    }
+
+    function renderTickets(){
+      const out = document.getElementById("ticketList");
+      out.innerHTML = "";
+
+      tickets.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "ticket-item";
+        div.innerHTML = `
+          <strong>${t.match}</strong><br>
+          Venue: ${t.venue}<br>
+          <button class="button" onclick="openBooking('${t.match}')">Book Ticket</button>
+        `;
+        out.appendChild(div);
+      });
+    }
+
+    renderTickets();
+  </script>
+
+</body>
+</html>

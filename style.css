@@ -1,0 +1,196 @@
+/* GENERAL STYLES */
+* {
+  color: #1e90ff;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+body {
+  background: linear-gradient(120deg, #8b4513, #a0522d);
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  transition: background 0.5s ease;
+}
+
+/* HEADER / NAVBAR */
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #333;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+ul li a {
+  display: block;
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+  border-radius: 6px;
+}
+
+ul li a:hover {
+  background-color: #111;
+  transform: scale(1.05);
+}
+
+/* SECTION COLORS */
+#mango {
+  background-color: #1e90ff;
+  transition: background 0.3s ease;
+}
+
+#color {
+  background-color: rgb(44, 202, 202);
+  transition: background 0.3s ease;
+}
+
+h2, p {
+  margin: 10px;
+}
+
+/* CART & TICKET LIST */
+.cart {
+  text-align: center;
+  font-size: 20px;
+  margin: 10px 0;
+  color: white;
+  animation: fadeIn 1s ease forwards;
+}
+
+.ticket-list {
+  max-width: 800px;
+  margin: 20px auto;
+  display: grid;
+  gap: 16px;
+  padding: 0 10px;
+}
+
+.ticket-item {
+  background: rgba(255,255,255,0.15);
+  padding: 14px;
+  border-radius: 12px;
+  color: white;
+  transition: transform 0.3s, box-shadow 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.ticket-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* BUTTONS */
+.button {
+  background-color: #1db954;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.button:hover {
+  background-color: #1ed760;
+  transform: scale(1.05);
+}
+
+.cancel {
+  background-color: #ff4d4d;
+  margin-left: 10px;
+}
+
+.cancel:hover {
+  background-color: #ff1a1a;
+  transform: scale(1.05);
+}
+
+/* MODAL */
+#bookingModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  animation: fadeIn 0.4s ease forwards;
+  z-index: 999;
+}
+
+.modal-box {
+  background-color: #222;
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 24px;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+#bookingModal.show .modal-box {
+  transform: scale(1);
+}
+
+/* INPUTS */
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+  background: rgba(255,255,255,0.2);
+  outline: none;
+  box-shadow: 0 0 8px rgba(30,144,255,0.6);
+  transform: scale(1.02);
+}
+#info{
+  color: #111;
+}
+
+/* RESPONSIVE GRID */
+@media (max-width: 768px) {
+  ul {
+    flex-direction: column;
+  }
+
+  .ticket-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .ticket-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1201px) {
+  .ticket-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+img
+{
+  border-radius: 10px;
+}
